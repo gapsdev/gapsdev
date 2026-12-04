@@ -1,6 +1,4 @@
-"use client";
-
-import { useState } from "react";
+import ThemeToggle from "./theme-toggle";
 
 const projects = [
   { company: "Oracle NetSuite", location: "Makati, PH", role: "Web Design Specialist", period: "Aug 2021 — Present", highlights: ["Designed and optimized responsive web pages and digital assets aligned with Oracle NetSuite standards.", "Collaborated with marketing and product teams on layouts and campaign materials.", "Managed updates, QA, and content enhancements for performance and consistency."] },
@@ -9,26 +7,125 @@ const projects = [
   { company: "AWORK Web Agency", location: "Denmark", role: "WP Front-End Developer", period: "Aug 2019 — Apr 2020", highlights: ["Developed and customized WordPress sites tailored to client branding and functional requirements.", "Converted Figma and Adobe XD designs into responsive, accessible, and performance-optimized builds.", "Collaborated with designers and project managers to deliver high-quality websites on schedule."] },
 ];
 
-function Arrow() { return <span aria-hidden="true" className="ml-2 inline-block text-xl transition-transform group-hover:translate-x-1">↗</span>; }
+const skills = [
+  { title: "Front-end development", description: "HTML, CSS, JavaScript, and mobile-first implementation." },
+  { title: "WordPress", description: "Custom themes, page builders, SEO, and PHP theme editing." },
+  { title: "Web delivery", description: "Figma and Adobe XD implementation, performance, QA, and Git." },
+];
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  return <main className="overflow-hidden">
-    <nav className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/85 px-6 py-4 backdrop-blur-md dark:border-white/10 dark:bg-[#171916]/85 md:px-12">
-      <div className="mx-auto flex max-w-7xl items-center justify-between"><a href="#top" className="font-serif text-2xl font-bold tracking-tight">gapsdev<span className="text-peach">.</span></a><div className="hidden items-center gap-8 text-xs font-bold uppercase tracking-[.14em] md:flex"><a href="#work" className="hover:text-peach">Work</a><a href="#about" className="hover:text-peach">About</a><a href="#contact" className="hover:text-peach">Contact</a></div><button onClick={() => setMenuOpen(!menuOpen)} className="text-xs font-bold uppercase tracking-widest md:hidden">Menu</button></div>
-      {menuOpen && <div className="flex flex-col gap-4 pt-5 text-sm font-bold uppercase tracking-widest md:hidden"><a onClick={() => setMenuOpen(false)} href="#work">Work</a><a onClick={() => setMenuOpen(false)} href="#about">About</a><a onClick={() => setMenuOpen(false)} href="#contact">Contact</a></div>}
-    </nav>
+  return (
+    <>
+      <a className="skip-link" href="#content">Skip to content</a>
+      <header className="site-header" id="top">
+        <div className="container header-inner">
+          <a className="wordmark" href="#top">gapsdev<span>.</span></a>
+          <nav className="navigation" aria-label="Main navigation">
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <ThemeToggle />
+        </div>
+      </header>
 
-    <section id="top" className="grid-lines relative min-h-screen px-6 pb-12 pt-32 md:px-12 md:pt-40"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-16"><p className="text-xs font-bold uppercase tracking-[.2em] text-ink/55 dark:text-white/55">Front-end Developer · Cabagan, Isabela, PH · Available for select work</p><div><h1 className="max-w-6xl font-serif text-[18vw] leading-[.78] tracking-[-.07em] md:text-[10.5rem] lg:text-[13rem]">Building thoughtful <em className="font-normal text-peach">web</em><br />experiences.</h1><div className="mt-12 flex flex-col justify-between gap-6 border-t border-ink/15 pt-5 dark:border-white/15 md:flex-row"><p className="max-w-sm text-sm leading-6 text-ink/70 dark:text-white/70">Sheera Mae Beltran is a front-end developer and WordPress specialist who builds responsive, high-performing websites.</p><a href="#work" className="group text-sm font-bold uppercase tracking-[.13em]">See experience <Arrow /></a></div></div><div className="flex items-end justify-between"><span className="text-xs tracking-widest text-ink/55 dark:text-white/55">SCROLL TO EXPLORE</span><span className="font-serif text-5xl italic text-moss dark:text-[#aebf9e]">01—04</span></div></div></section>
+      <main id="content">
+        <section className="container hero" aria-labelledby="hero-title">
+          <div className="hero-content">
+            <p className="eyebrow">Front-end developer &amp; WordPress specialist</p>
+            <h1 id="hero-title">Thoughtful design. <span>Reliable code.</span></h1>
+            <p className="hero-description">
+              I’m Sheera Mae Beltran. I build responsive, accessible websites that are easy to use and maintain.
+            </p>
+            <div className="hero-actions">
+              <a className="button-primary" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
+              <a className="text-link" href="mailto:gapsdeveloper@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
 
-    <section id="about" className="bg-ink px-6 py-24 text-paper dark:bg-[#242923] md:px-12 md:py-32"><div className="mx-auto grid max-w-7xl gap-14 md:grid-cols-[.8fr_1.2fr]"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-peach">Hello, I&apos;m Sheera</p><p className="mt-7 max-w-xs font-serif text-3xl leading-tight">A detail-focused developer who cares about websites that work beautifully for everyone.</p></div><div><p className="font-serif text-4xl leading-[1.12] tracking-tight md:text-6xl">I turn designs into <em className="text-peach">responsive</em>, accessible, and high-performing digital experiences.</p><div className="mt-14 grid grid-cols-2 gap-8 border-t border-white/15 pt-6 text-sm"><div><span className="block font-serif text-4xl text-peach">5+</span><span className="mt-2 block text-white/60">years in web development</span></div><div><span className="block font-serif text-4xl text-peach">2021</span><span className="mt-2 block text-white/60">at Oracle NetSuite</span></div></div></div></div></section>
+          <div className="hero-art" aria-hidden="true">
+            <div className="art-window">
+              <div className="art-toolbar"><i /><i /><i /></div>
+              <div className="art-canvas">
+                <div className="art-pattern">
+                  <i className="art-orb" /><i className="art-arch" />
+                  <i className="art-lines" /><i className="art-sun" />
+                </div>
+                <div className="art-layout"><i /><i /><i /></div>
+              </div>
+            </div>
+          </div>
 
-    <section className="px-6 py-24 md:px-12 md:py-32"><div className="mx-auto max-w-7xl"><div className="mb-12 flex items-end justify-between"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-peach">Core skills</p><h2 className="mt-3 font-serif text-5xl tracking-tight md:text-7xl">Build with intent.</h2></div><span className="hidden font-serif text-5xl italic text-moss dark:text-[#aebf9e] md:block">02—04</span></div><div className="border-t border-ink/15 dark:border-white/15">{[["01", "Front-end development", "HTML5, CSS3, JavaScript, responsive design, and mobile-first implementation."], ["02", "WordPress", "Custom themes, builders, customization, SEO best practices, and basic PHP/theme editing."], ["03", "Web delivery", "Figma and Adobe XD implementation, performance optimization, QA, Git, and cross-browser compatibility."]].map(([n, title, copy]) => <div key={n} className="group grid gap-3 border-b border-ink/15 py-7 dark:border-white/15 md:grid-cols-[100px_1fr_1fr] md:items-center"><span className="text-xs text-ink/50 dark:text-white/50">{n}</span><h3 className="font-serif text-3xl transition-colors group-hover:text-peach md:text-5xl">{title}</h3><p className="text-sm text-ink/60 dark:text-white/60">{copy}</p></div>)}</div></div></section>
+          <div className="hero-meta">
+            <span>Cabagan, Isabela, Philippines</span>
+            <span className="availability"><i aria-hidden="true" /> Available for select work</span>
+          </div>
+        </section>
 
-    <section id="work" className="bg-[#e7ded2] px-6 py-24 dark:bg-[#20251f] md:px-12 md:py-32"><div className="mx-auto max-w-7xl"><div className="mb-12 flex items-end justify-between"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-peach">Professional experience</p><h2 className="mt-3 font-serif text-5xl tracking-tight md:text-7xl">Where I&apos;ve built.</h2></div><a href="#contact" className="group hidden text-sm font-bold uppercase tracking-[.13em] md:block">Start a project <Arrow /></a></div><div className="relative ml-2 border-l border-ink/20 pl-8 dark:border-white/20 md:ml-[18%] md:pl-14">{projects.map((project, index) => <article key={project.company} className="relative pb-14 last:pb-0"><span className="absolute -left-[41px] top-1 grid h-5 w-5 place-items-center rounded-full border-4 border-[#e7ded2] bg-peach dark:border-[#20251f] md:-left-[65px]"><span className="h-1.5 w-1.5 rounded-full bg-ink" /></span><div className="grid gap-4 md:grid-cols-[150px_1fr]"><div><p className="text-xs font-bold uppercase tracking-[.14em] text-ink/55 dark:text-white/55">{project.period}</p><p className="mt-2 text-xs uppercase tracking-wider text-ink/45 dark:text-white/45">{String(index + 1).padStart(2, "0")}</p></div><div className="rounded-sm border border-ink/15 bg-paper/35 p-6 dark:border-white/15 dark:bg-ink/20 md:p-8"><div className="flex flex-col justify-between gap-3 sm:flex-row"><div><h3 className="font-serif text-3xl leading-none md:text-4xl">{project.company}</h3><p className="mt-2 text-xs uppercase tracking-wider text-ink/55 dark:text-white/55">{project.location}</p></div><p className="max-w-[14rem] text-sm font-bold leading-5 text-ink/75 dark:text-white/75">{project.role}</p></div><ul className="mt-6 space-y-3 border-t border-ink/15 pt-5 text-sm leading-6 text-ink/70 dark:border-white/15 dark:text-white/70">{project.highlights.map((highlight) => <li key={highlight} className="flex gap-3"><span className="text-peach">•</span><span>{highlight}</span></li>)}</ul></div></div></article>)}</div></div></section>
+        <section className="container section-grid" id="work" aria-labelledby="work-title">
+          <div>
+            <p className="eyebrow">Professional experience</p>
+            <h2 id="work-title">Where I’ve worked.</h2>
+          </div>
+          <div className="experience">
+            {projects.map((project) => (
+              <details className="experience-entry" key={project.company}>
+                <summary>
+                  <span>
+                    <span className="experience-company">{project.company}</span>
+                    <span className="experience-role">{project.role}</span>
+                  </span>
+                  <span className="experience-meta">
+                    <span>{project.period}</span>
+                    <span>{project.location}</span>
+                  </span>
+                  <span className="disclosure-icon" aria-hidden="true" />
+                </summary>
+                <ul>
+                  {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                </ul>
+              </details>
+            ))}
+          </div>
+        </section>
 
-    <section className="px-6 py-24 md:px-12 md:py-32"><div className="mx-auto max-w-7xl"><p className="text-xs font-bold uppercase tracking-[.2em] text-peach">How I work</p><div className="mt-10 grid gap-7 md:grid-cols-2"><div className="rounded-sm bg-moss p-8 text-paper shadow-soft md:p-11"><span className="font-serif text-6xl text-peach">01</span><p className="mt-2 font-serif text-3xl leading-tight">Start with the real problem, not the first feature request.</p><p className="mt-10 text-sm leading-6 text-white/60">Clear goals, quick prototypes, and early feedback make the best use of everyone&apos;s time.</p></div><div className="rounded-sm border border-ink/15 p-8 dark:border-white/15 md:p-11"><span className="font-serif text-6xl text-peach">02</span><p className="mt-2 font-serif text-3xl leading-tight">Ship a focused first version, then make it better with evidence.</p><p className="mt-10 text-sm leading-6 text-ink/55 dark:text-white/55">The work is transparent, iterative, and grounded in what people actually need.</p></div></div></div></section>
+        <section className="about-section" id="about" aria-labelledby="about-title">
+          <div className="container section-grid">
+            <div>
+              <p className="eyebrow">About me</p>
+              <h2 id="about-title">Hello, I’m Sheera.</h2>
+            </div>
+            <div>
+              <p className="about-intro">
+                I’m a web design specialist at Oracle NetSuite and a freelance WordPress developer. I turn designs into accessible websites and refine them through feedback, testing, and iteration.
+              </p>
+              <h3 className="skills-heading">Core skills</h3>
+              <dl className="skills">
+                {skills.map((skill) => (
+                  <div key={skill.title}>
+                    <dt>{skill.title}</dt>
+                    <dd>{skill.description}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </section>
+      </main>
 
-    <footer id="contact" className="bg-peach px-6 py-20 text-ink md:px-12 md:py-28"><div className="mx-auto max-w-7xl"><p className="text-xs font-bold uppercase tracking-[.2em]">Have a project in mind?</p><a href="mailto:gapsdeveloper@gmail.com" className="group mt-5 inline-block font-serif text-[12vw] leading-none tracking-[-.06em] md:text-[8rem]">Let&apos;s build it<span className="inline-block transition-transform group-hover:translate-x-3">↗</span></a><div className="mt-20 flex flex-col justify-between gap-5 border-t border-ink/20 pt-5 text-xs font-bold uppercase tracking-widest md:flex-row"><span>© {new Date().getFullYear()} Sheera Mae Beltran</span><div className="flex gap-6"><a href="https://www.linkedin.com/in/gapsdev/" target="_blank" rel="noreferrer">LinkedIn</a><a href="mailto:gapsdeveloper@gmail.com">Email</a><a href="tel:+639479781283">+63 947 978 1283</a></div><a href="#top">Back to top ↑</a></div></div></footer>
-  </main>;
+      <footer className="container site-footer" id="contact">
+        <p className="eyebrow">Contact</p>
+        <h2>Have a project in mind?</h2>
+        <a className="email-link" href="mailto:gapsdeveloper@gmail.com">gapsdeveloper@gmail.com <span aria-hidden="true">↗</span></a>
+        <div className="footer-meta">
+          <span>© {new Date().getFullYear()} Sheera Mae Beltran</span>
+          <div className="footer-links">
+            <a href="https://www.linkedin.com/in/gapsdev/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="tel:+639479781283">+63 947 978 1283</a>
+            <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
 }
