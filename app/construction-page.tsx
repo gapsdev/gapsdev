@@ -1,13 +1,6 @@
 import ThemeToggle from "./theme-toggle";
+import PixelCat from "./pixel-cat";
 import styles from "./construction.module.css";
-
-function MiniCat({ coat }: { coat: "black" | "grey" | "tuxedo" }) {
-  return (
-    <span className={styles.miniCat} data-coat={coat} aria-hidden="true">
-      <span className={styles.miniFace} />
-    </span>
-  );
-}
 
 export default function ConstructionPage() {
   return (
@@ -17,11 +10,11 @@ export default function ConstructionPage() {
         <div className={`container header-inner ${styles.header}`}>
           <a className={`wordmark ${styles.brand}`} href="./">
             <span className={styles.brandName}>gapsdev<span>.</span></span>
-            <MiniCat coat="black" />
+            <PixelCat coat="black" className={styles.miniCat} />
           </a>
           <div className={styles.themeControl}>
             <ThemeToggle />
-            <MiniCat coat="tuxedo" />
+            <PixelCat coat="tuxedo" className={styles.miniCat} />
           </div>
         </div>
       </header>
@@ -29,28 +22,22 @@ export default function ConstructionPage() {
       <main className={`container ${styles.main}`} id="content">
         <div className={styles.copy}>
           <h1>
-            <span className={styles.headingLine}>Under <MiniCat coat="tuxedo" /></span>{" "}
+            <span className={styles.headingLine}>Under <PixelCat coat="tuxedo" className={styles.miniCat} /></span>{" "}
             <span className={styles.headingAccent}>construction.</span>
           </h1>
           <p className="hero-description">
             My portfolio is getting an update, and the cats are supervising. Check back soon!
           </p>
           <a className={`button-primary ${styles.contact}`} href="mailto:gapsdeveloper@gmail.com">
-            Get in touch <MiniCat coat="grey" />
+            Get in touch <PixelCat coat="grey" className={styles.miniCat} />
           </a>
         </div>
 
         <div className={styles.illustration} role="img" aria-label="Black, grey, and tuxedo cats peeking over a construction barrier">
           <div className={styles.backdrop} />
           <div className={styles.crew}>
-            {[styles.black, styles.tuxedo, styles.grey].map((coat) => (
-              <div className={`${styles.cat} ${coat}`} key={coat}>
-                <div className={styles.ears}><i /><i /></div>
-                <div className={styles.face}>
-                  <div className={styles.eyes}><i /><i /></div>
-                  <div className={styles.muzzle}><i /></div>
-                </div>
-              </div>
+            {(["black", "tuxedo", "grey"] as const).map((coat) => (
+              <PixelCat coat={coat} className={styles.cat} key={coat} />
             ))}
             <div className={styles.barrier}><i /><i /></div>
           </div>
