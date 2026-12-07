@@ -185,3 +185,37 @@
   .copy h1 { font-size: clamp(2.5rem, 10vw, 4.75rem); }
   .illustration { width: min(100%, 31rem); }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cat {
+    --peek-delay: 0ms;
+    animation: peek 3.7s var(--peek-delay) both;
+  }
+
+  .grey { --peek-delay: 180ms; }
+  .tuxedo { --peek-delay: 360ms; }
+
+  .eyes i { animation: blink 3.7s var(--peek-delay) both; }
+  .ears i { animation: twitch 3.7s var(--peek-delay) both; transform-origin: bottom center; }
+  .ears i:last-child { animation-delay: calc(var(--peek-delay) + 120ms); }
+}
+
+@keyframes peek {
+  0% { opacity: 0; translate: 0 18%; }
+  9% { opacity: 1; }
+  21% { translate: 0 -6%; }
+  34%, 52%, 100% { translate: 0 0; }
+  68% { translate: 0 7%; }
+  83% { translate: 0 -3%; }
+}
+
+@keyframes blink {
+  0%, 44%, 52%, 78%, 86%, 100% { scale: 1 1; }
+  48%, 82% { scale: 1 0.12; }
+}
+
+@keyframes twitch {
+  0%, 29%, 44%, 72%, 88%, 100% { rotate: 0deg; }
+  34%, 78% { rotate: -10deg; }
+  39%, 83% { rotate: 4deg; }
+}
