@@ -1,4 +1,15 @@
+import type { Metadata } from "next";
+import ConstructionPage from "./construction-page";
 import ThemeToggle from "./theme-toggle";
+
+const showConstructionPage = true;
+
+export const metadata: Metadata = showConstructionPage
+  ? {
+      title: "Under Construction | gapsdev",
+      description: "Sheera Mae Beltran’s portfolio is getting an update. Check back soon.",
+    }
+  : {};
 
 const projects = [
   { company: "Oracle NetSuite", location: "Makati, PH", role: "Web Design Specialist", period: "Aug 2021 — Present", highlights: ["Designed and optimized responsive web pages and digital assets aligned with Oracle NetSuite standards.", "Collaborated with marketing and product teams on layouts and campaign materials.", "Managed updates, QA, and content enhancements for performance and consistency."] },
@@ -14,6 +25,8 @@ const skills = [
 ];
 
 export default function Home() {
+  if (showConstructionPage) return <ConstructionPage />;
+
   return (
     <>
       <a className="skip-link" href="#content">Skip to content</a>
